@@ -1,4 +1,3 @@
-
 // Define your routes here
 import express from 'express';
 import { ENUM_USER_ROLE } from '../../../enums/user';
@@ -12,13 +11,13 @@ const router = express.Router();
 router.get(
   '/get-all-leads',
   auth(ENUM_USER_ROLE.SUPER_ADMIN, ENUM_USER_ROLE.ADMIN),
-  LeadController.getAllLeads
+  LeadController.getAllLeads,
 );
 
 router.get(
   '/:id',
   auth(ENUM_USER_ROLE.SUPER_ADMIN, ENUM_USER_ROLE.ADMIN),
-  LeadController.getSpecificLead
+  LeadController.getSpecificLead,
 );
 
 router.post(
@@ -30,17 +29,15 @@ router.post(
 
 router.patch(
   '/:id',
-    auth(ENUM_USER_ROLE.SUPER_ADMIN, ENUM_USER_ROLE.ADMIN),
+  auth(ENUM_USER_ROLE.SUPER_ADMIN, ENUM_USER_ROLE.ADMIN),
   validateRequest(LeadValidation.updateLeadValidationSchema),
-  LeadController.updateLead
+  LeadController.updateLead,
 );
 
 router.delete(
   '/:id',
   auth(ENUM_USER_ROLE.SUPER_ADMIN, ENUM_USER_ROLE.ADMIN),
-  LeadController.deleteLead
+  LeadController.deleteLead,
 );
 
 export const LeadRoutes = router;
-
-

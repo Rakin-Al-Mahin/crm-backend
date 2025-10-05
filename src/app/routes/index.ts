@@ -17,7 +17,7 @@ const moduleRoutes = [
   {
     path: '/leads',
     route: LeadRoutes,
-  }
+  },
 ];
 
 moduleRoutes.forEach(route => router.use(route.path, route.route));

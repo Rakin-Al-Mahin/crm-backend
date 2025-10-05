@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 if (process.argv.length < 3) {
   console.error(
-    'Usage: node generate-folder-structure.js <FolderName> <FileName>'
+    'Usage: node generate-folder-structure.js <FolderName> <FileName>',
   );
   process.exit(1);
 }
@@ -16,7 +16,7 @@ const targetDirectory = path.join(
   'src',
   'app',
   'modules',
-  folderName
+  folderName,
 );
 // Create the target directory
 fs.mkdirSync(targetDirectory, { recursive: true });
@@ -26,52 +26,52 @@ const controllerTemplate = `
 `;
 fs.writeFileSync(
   path.join(targetDirectory, `${fileName}.controller.ts`),
-  controllerTemplate
+  controllerTemplate,
 );
 const serviceTemplate = `
 // Your service code here
 `;
 fs.writeFileSync(
   path.join(targetDirectory, `${fileName}.service.ts`),
-  serviceTemplate
+  serviceTemplate,
 );
 const routesTemplate = `
 // Define your routes here
 `;
 fs.writeFileSync(
   path.join(targetDirectory, `${fileName}.route.ts`),
-  routesTemplate
+  routesTemplate,
 );
 const interfacesTemplate = `
 // Define your interfaces here
 `;
 fs.writeFileSync(
   path.join(targetDirectory, `${fileName}.interface.ts`),
-  interfacesTemplate
+  interfacesTemplate,
 );
 const modelTemplate = `
 // Define your model here
 `;
 fs.writeFileSync(
   path.join(targetDirectory, `${fileName}.model.ts`),
-  modelTemplate
+  modelTemplate,
 );
 const constantsTemplate = `
 // Define your constants here
 `;
 fs.writeFileSync(
   path.join(targetDirectory, `${fileName}.constant.ts`),
-  constantsTemplate
+  constantsTemplate,
 );
 const validationTemplate = `
 // Define your validations here
 `;
 fs.writeFileSync(
   path.join(targetDirectory, `${fileName}.validation.ts`),
-  validationTemplate
+  validationTemplate,
 );
 console.log(
-  `Folder '${folderName}' and files created successfully in 'src/app/modules'.`
+  `Folder '${folderName}' and files created successfully in 'src/app/modules'.`,
 );
 
 // command : node generateFiles.ts payments payments

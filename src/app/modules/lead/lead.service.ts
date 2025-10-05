@@ -10,7 +10,7 @@ import { ILead, ILeadFilters } from './lead.interface';
 import { Lead } from './lead.model';
 
 const createLead = async (payload: ILead): Promise<ILead | null> => {
-    const result = await Lead.create(payload);
+  const result = await Lead.create(payload);
   return result;
 };
 
@@ -21,8 +21,6 @@ const getAllLeads = async (
 ): Promise<IGenericResponse<ILead[]>> => {
   // Extract searchTerm to implement search query
   const { searchTerm, ...filtersData } = filters;
-
-
 
   const { page, limit, skip, sortBy, sortOrder } =
     paginationHelpers.calculatePagination(paginationOptions);
@@ -79,7 +77,7 @@ const getAllLeads = async (
 const getSpecificLead = async (id: string): Promise<ILead | null> => {
   const result = await Lead.findById(id);
   return result;
-}
+};
 
 const updateLead = async (
   id: string,
@@ -90,9 +88,6 @@ const updateLead = async (
   if (!existingLead) {
     throw new ApiError(httpStatus.NOT_FOUND, 'Lead not found');
   }
-
-
-  
 
   // Perform the update in the database
   const result = await Lead.findOneAndUpdate({ _id: id }, payload, {
@@ -123,4 +118,3 @@ export const LeadService = {
   updateLead,
   deleteLead,
 };
-

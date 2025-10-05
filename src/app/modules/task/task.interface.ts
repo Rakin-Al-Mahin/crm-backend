@@ -1,4 +1,3 @@
-
 // Define your interfaces here
 import mongoose, { Model } from 'mongoose';
 

@@ -19,7 +19,6 @@ const userSchema = new Schema<IUser>(
     totalLeads: { type: Number, default: 0 },
     convertedLeads: { type: Number, default: 0 },
     tasksCompleted: { type: Number, default: 0 },
-
   },
   {
     timestamps: true,

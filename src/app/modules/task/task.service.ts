@@ -9,10 +9,8 @@ import { ITask, ITaskFilters } from './task.interface';
 import { Task } from './task.model';
 import { taskFilterableFields } from './task.constant';
 
-
-
 const createTask = async (payload: ITask): Promise<ITask | null> => {
-    const result = await Task.create(payload);
+  const result = await Task.create(payload);
   return result;
 };
 
@@ -23,8 +21,6 @@ const getAllTasks = async (
 ): Promise<IGenericResponse<ITask[]>> => {
   // Extract searchTerm to implement search query
   const { searchTerm, ...filtersData } = filters;
-
-
 
   const { page, limit, skip, sortBy, sortOrder } =
     paginationHelpers.calculatePagination(paginationOptions);
@@ -80,8 +76,7 @@ const getAllTasks = async (
 const getSpecificTask = async (id: string): Promise<ITask | null> => {
   const result = await Task.findById(id);
   return result;
-}
-
+};
 
 //update task
 const updateTask = async (
@@ -123,4 +118,3 @@ export const TaskService = {
   updateTask,
   deleteTask,
 };
-

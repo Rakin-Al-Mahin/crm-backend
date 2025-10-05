@@ -10,22 +10,26 @@ const router = express.Router();
 
 router.get(
   '/get-all-users',
-  auth(ENUM_USER_ROLE.SUPER_ADMIN,),
-  AuthController.getAllUsers
-)
+  auth(ENUM_USER_ROLE.SUPER_ADMIN),
+  AuthController.getAllUsers,
+);
 
 router.get(
   '/single-user/:id',
-  auth(ENUM_USER_ROLE.SUPER_ADMIN, ENUM_USER_ROLE.ADMIN, ENUM_USER_ROLE.REPRESENTATIVE),
-  AuthController.getSingleUser
+  auth(
+    ENUM_USER_ROLE.SUPER_ADMIN,
+    ENUM_USER_ROLE.ADMIN,
+    ENUM_USER_ROLE.REPRESENTATIVE,
+  ),
+  AuthController.getSingleUser,
 );
 
 router.patch(
   '/:id',
   auth(ENUM_USER_ROLE.SUPER_ADMIN, ENUM_USER_ROLE.ADMIN),
   validateRequest(AuthValidation.updateUserZodSchema),
-  AuthController.updateUser
-)
+  AuthController.updateUser,
+);
 
 router.post(
   '/register',
@@ -49,7 +53,7 @@ router.patch(
   uploadProfileImage,
   auth(ENUM_USER_ROLE.SUPER_ADMIN, ENUM_USER_ROLE.ADMIN),
   validateRequest(AuthValidation.updateUserZodSchema),
-  AuthController.updateUser
-)
+  AuthController.updateUser,
+);
 
 export const AuthRoutes = router;

@@ -1,9 +1,7 @@
-
 // Define your model here
 
-import { model, Schema } from "mongoose";
-import { ITask } from "./task.interface";
-
+import { model, Schema } from 'mongoose';
+import { ITask } from './task.interface';
 
 const taskSchema = new Schema<ITask>(
   {

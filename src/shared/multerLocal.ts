@@ -1,7 +1,7 @@
 import multer from 'multer';
 import path from 'path';
 import fs from 'fs';
-import { Request,Express } from 'express';
+import { Request, Express } from 'express';
 
 // Ensure the upload folder exists
 const uploadFolder = path.join(__dirname, '../../uploads/profileImages');
@@ -22,7 +22,11 @@ export const storage = multer.diskStorage({
 });
 
 // File filter
-export const fileFilter = (req: Request, file: Express.Multer.File, cb: multer.FileFilterCallback) => {
+export const fileFilter = (
+  req: Request,
+  file: Express.Multer.File,
+  cb: multer.FileFilterCallback,
+) => {
   const allowedMimeTypes = ['image/jpeg', 'image/png', 'image/webp'];
   if (!allowedMimeTypes.includes(file.mimetype)) {
     return cb(new Error('Only JPG, PNG, and WEBP images are allowed'));

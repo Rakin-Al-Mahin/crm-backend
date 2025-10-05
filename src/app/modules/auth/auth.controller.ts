@@ -6,12 +6,13 @@ import sendResponse from '../../../shared/sendResponse';
 // import { IUserLoginResponse } from './auth.interface';
 import { AuthService } from './auth.service';
 
-
 const createUser = catchAsync(async (req: Request, res: Response) => {
   console.log('Request Body:', req.body);
   console.log('File Info:', req.file);
 
-  const profileImage = req.file ? `/uploads/profileImages/${req.file.filename}` : null;
+  const profileImage = req.file
+    ? `/uploads/profileImages/${req.file.filename}`
+    : null;
 
   const data = {
     ...req.body,
@@ -87,14 +88,15 @@ const logoutUser = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
-
 //update user
 const updateUser = catchAsync(async (req: Request, res: Response) => {
   const { id } = req.params;
   console.log('Request Body:', req.body);
   console.log('File Info:', req.file);
 
-  const profileImage = req.file ? `/uploads/profileImages/${req.file.filename}` : undefined;
+  const profileImage = req.file
+    ? `/uploads/profileImages/${req.file.filename}`
+    : undefined;
 
   const payload = {
     ...req.body,

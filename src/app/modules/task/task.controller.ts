@@ -26,10 +26,7 @@ const createTask = catchAsync(async (req: Request, res: Response) => {
 const getAllTasks = catchAsync(async (req: Request, res: Response) => {
   const filters = pick(req.query, taskFilterableFields);
   const paginationOptions = pick(req.query, paginationFields);
-  const result = await TaskService.getAllTasks(
-    filters,
-    paginationOptions,
-  );
+  const result = await TaskService.getAllTasks(filters, paginationOptions);
 
   sendResponse<ITask[]>(res, {
     statusCode: httpStatus.OK,
@@ -58,9 +55,12 @@ const getSpecificTask = catchAsync(async (req: Request, res: Response) => {
 const updateTask = catchAsync(async (req: Request, res: Response) => {
   const { id } = req.params;
 
- 
   const existingTask = await TaskService.getSpecificTask(id);
-  if (existingTask && existingTask.status === 'completed' && req.body.status === 'pending') {
+  if (
+    existingTask &&
+    existingTask.status === 'completed' &&
+    req.body.status === 'pending'
+  ) {
     const currentDate = new Date();
     if (existingTask.dueDate < currentDate) {
       req.body.performancePoint = existingTask.performancePoint * 0.5;

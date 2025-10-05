@@ -15,33 +15,33 @@ import { Express } from 'express';
 const createLead = catchAsync(async (req: Request, res: Response) => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   uploadLeadAttachments(req, res, async (err: any) => {
-  if (err) {
-    return res.status(400).json({ message: err.message });
-  }
+    if (err) {
+      return res.status(400).json({ message: err.message });
+    }
 
-  const files = req.files as Express.Multer.File[];
-  const attachments =
-    files && files.length > 0
-      ? files.map((file) => ({
-          url: `/uploads/leads/${file.filename}`,
-          originalName: file.originalname,
-          type: file.mimetype,
-          size: file.size,
-        }))
-      : [];
+    const files = req.files as Express.Multer.File[];
+    const attachments =
+      files && files.length > 0
+        ? files.map(file => ({
+            url: `/uploads/leads/${file.filename}`,
+            originalName: file.originalname,
+            type: file.mimetype,
+            size: file.size,
+          }))
+        : [];
 
-  const data = {
-    ...req.body,
-    attachment: attachments,
-  };
+    const data = {
+      ...req.body,
+      attachment: attachments,
+    };
 
-  const result = await LeadService.createLead(data);
+    const result = await LeadService.createLead(data);
 
-  sendResponse<ILead>(res, {
-    statusCode: httpStatus.CREATED,
-    success: true,
-    message: 'Lead created successfully',
-    data: result,
+    sendResponse<ILead>(res, {
+      statusCode: httpStatus.CREATED,
+      success: true,
+      message: 'Lead created successfully',
+      data: result,
     });
   });
 });
@@ -51,10 +51,7 @@ const createLead = catchAsync(async (req: Request, res: Response) => {
 const getAllLeads = catchAsync(async (req: Request, res: Response) => {
   const filters = pick(req.query, leadFilterableFields);
   const paginationOptions = pick(req.query, paginationFields);
-  const result = await LeadService.getAllLeads(
-    filters,
-    paginationOptions,
-  );
+  const result = await LeadService.getAllLeads(filters, paginationOptions);
 
   sendResponse<ILead[]>(res, {
     statusCode: httpStatus.OK,
@@ -95,7 +92,7 @@ const updateLead = catchAsync(async (req: Request, res: Response) => {
     // Map new uploads to attachment objects
     const newAttachments =
       files && files.length > 0
-        ? files.map((file) => ({
+        ? files.map(file => ({
             url: `/uploads/leads/${file.filename}`,
             originalName: file.originalname,
             type: file.mimetype,

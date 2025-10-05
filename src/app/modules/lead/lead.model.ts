@@ -1,8 +1,6 @@
-
 // Define your model here
 import { Schema, model } from 'mongoose';
 import { ILead } from './lead.interface';
-
 
 const leadSchema = new Schema<ILead>(
   {
@@ -16,12 +14,12 @@ const leadSchema = new Schema<ILead>(
     createdBy: { type: Schema.Types.ObjectId, ref: 'User' },
     budget: { type: Number },
     attachment: [
-        {
+      {
         url: { type: String, required: true },
         originalName: { type: String, required: true },
         type: { type: String, required: true },
         size: { type: Number },
-        }
+      },
     ],
     notes: [
       {
@@ -41,5 +39,3 @@ const leadSchema = new Schema<ILead>(
 );
 
 export const Lead = model<ILead>('Lead', leadSchema);
-
-

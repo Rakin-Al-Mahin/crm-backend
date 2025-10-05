@@ -6,19 +6,18 @@ import validateRequest from '../../middlewares/validateRequest';
 import { TaskController } from './task.controller';
 import { TaskValidation } from './task.validation';
 
-
 const router = express.Router();
 
 router.get(
   '/get-all-tasks',
   auth(ENUM_USER_ROLE.SUPER_ADMIN, ENUM_USER_ROLE.ADMIN),
-  TaskController.getAllTasks
+  TaskController.getAllTasks,
 );
 
 router.get(
   '/:id',
   auth(ENUM_USER_ROLE.SUPER_ADMIN, ENUM_USER_ROLE.ADMIN),
-  TaskController.getSpecificTask
+  TaskController.getSpecificTask,
 );
 
 router.post(
@@ -32,15 +31,13 @@ router.patch(
   '/:id',
   auth(ENUM_USER_ROLE.SUPER_ADMIN, ENUM_USER_ROLE.ADMIN),
   validateRequest(TaskValidation.updateTaskZodSchema),
-  TaskController.updateTask
+  TaskController.updateTask,
 );
 
 router.delete(
   '/:id',
   auth(ENUM_USER_ROLE.SUPER_ADMIN, ENUM_USER_ROLE.ADMIN),
-  TaskController.deleteTask
+  TaskController.deleteTask,
 );
 
 export const TaskRoutes = router;
-
-
